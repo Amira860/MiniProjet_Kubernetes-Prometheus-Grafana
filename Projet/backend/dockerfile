@@ -1,0 +1,17 @@
+FROM node:18
+
+# On travaille dans /app
+WORKDIR /app
+
+# Copier package.json et installer les dépendances
+COPY package*.json ./
+RUN npm install
+
+# Copier le backend
+COPY backend/ ./backend
+
+# Exposer le port backend
+EXPOSE 5000
+
+# Lancer le backend via le script "start" du package.json
+CMD ["npm", "start"]

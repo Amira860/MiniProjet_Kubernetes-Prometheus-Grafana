@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: frontapp
+  name: frontapp
+  namespace: app 
+spec:
+  clusterIP: 10.98.136.41
+  clusterIPs:
+  - 10.98.136.41
+  ports:
+  - nodePort: 30422
+    port: 80 
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: frontapp
+  sessionAffinity: None
+  type: NodePort

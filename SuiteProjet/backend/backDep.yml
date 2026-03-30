@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: backapp
+  name: backapp
+  namespace: app 
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backapp
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: backapp
+    spec:
+      containers:
+      - image: amirasopra/backendapp:v10 
+        imagePullPolicy: IfNotPresent
+        name: backendapp
+        ports:
+        - containerPort: 5000
+        env:
+        - name: MONGO_URI
+          value: "mongodb://mongo:27017/mernapp"
+        - name: JWT_SECRET
+          value: "abc123"
+      imagePullSecrets:
+      - name: dockerhub 

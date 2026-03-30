@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: frontapp
+  name: frontapp
+  namespace: app
+spec:
+  selector:
+    matchLabels:
+      app: frontapp
+  template:
+    metadata:
+      labels:
+        app: frontapp
+    spec:
+      containers:
+      - image: amirasopra/frontendapp:v12
+        name: fontendapp
+        ports:
+        - containerPort: 80 
+        env:
+        - name: REACT_APP_API_URL
+          value: "http://192.168.49.2:30421"  
+        resources:
+          limits:
+            cpu: 50m
+          requests:
+            cpu: 20m 

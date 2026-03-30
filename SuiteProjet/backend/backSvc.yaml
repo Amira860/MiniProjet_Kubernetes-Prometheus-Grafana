@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: backapp
+  name: backapp
+  namespace: app 
+spec:
+  clusterIP: 10.106.237.12
+  clusterIPs:
+  - 10.106.237.12
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - nodePort: 30421
+    port: 5000
+    protocol: TCP
+    targetPort: 5000 
+  selector:
+    app: backapp
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}
