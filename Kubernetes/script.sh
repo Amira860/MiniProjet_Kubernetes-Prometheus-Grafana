@@ -64,8 +64,8 @@ echo "---------------------------------------------------------"
 
 ##  Mongo
 echo " Déploiement de la base de données mongo..."
-kubectl apply -f mango/mangoDep.yaml
-kubectl apply -f mango/mangoSvc.yaml
+kubectl apply -f mongo/mangoDep.yaml
+kubectl apply -f mongo/mangoSvc.yaml
 
 echo " Mongo déployé avec succès !"
 echo "---------------------------------------------------------"
