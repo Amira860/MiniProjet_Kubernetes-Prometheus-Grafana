@@ -1,0 +1,21 @@
+---
+- name: TP
+  hosts: hosts
+  gather_facts: no
+
+  vars_files:
+    - vault.yml  
+
+  vars:
+    ansible_ssh_pass: "{{ user_pswd }}"
+    anisble_ssh_common_args: "-o StrictHostKeyCheking=no"
+
+  tasks:
+    - name: Exécuter le script
+      shell: bash /home/amira/Documents/MiniProjet_Kubernetes-Prometheus-Grafana/Kubernetes/script.sh
+      register: idt_output
+      
+    - name: Affichage    
+      debug:
+        var: idt_output.stdout_lines
+
